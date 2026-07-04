@@ -1,0 +1,25 @@
+name: 我的第一个错误流水线
+
+# 什么时候触发这个流水线？当有人把代码 push（推送）到 main 分支时
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest  # 找一台云端 Linux 电脑来运行
+
+    steps:
+      - name: 第一步：拉取仓库里的代码
+        uses: actions/checkout@v4
+
+      - name: 第二步：安装 Python 环境
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: 第三步：故意运行一个会报错的命令
+        run: |
+          print("正在检查代码...")
+          # 故意写错：Python 里面没有 printt 这个函数，一定会崩溃！
+          printt("这句话会触发报错！") 
